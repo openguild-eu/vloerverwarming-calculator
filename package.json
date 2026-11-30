@@ -1,0 +1,16 @@
+{
+  "name": "vloerverwarming-instelhulp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Interactieve calculator voor de instellingen van cv-ketel of warmtepomp bij vloerverwarming.",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "test": "tsc && node --test test/*.test.mjs",
+    "start": "npx --yes http-server . -p 8080 -c-1"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0"
+  }
+}

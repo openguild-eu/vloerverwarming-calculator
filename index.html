@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Bereken de instellingen van je cv-ketel of warmtepomp voor vloerverwarming.">
+<title>Vloerverwarming Instelhulp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Vloerverwarming Instelhulp</h1>
+  <p>Vier vragen: welke ketel, hoeveel groepen, alleen vloerverwarming en hoeveel m². Het vermogen van de ketel zoeken we zelf op. Je krijgt de instellingen om mee te beginnen, met uitleg en een stappenplan voor bijstellen.</p>
+</header>
+
+<div class="grid">
+<form class="card fieldsets" id="form" onsubmit="return false">
+  <fieldset>
+    <legend>Jouw installatie</legend>
+    <div class="f"><label for="src">Wat verwarmt je huis?</label>
+      <select id="src">
+        <option value="cv" selected>Een cv-ketel</option>
+        <option value="hybride">Hybride: warmtepomp en cv-ketel</option>
+        <option value="wp">Alleen een warmtepomp</option>
+      </select></div>
+
+    <div id="boilerPick">
+      <div class="f"><label for="boiler">Welke cv-ketel heb je?</label>
+        <select id="boiler"></select>
+        <small>Het type staat op de voorkant of het typeplaatje van de ketel.</small></div>
+      <div class="found" id="found"></div>
+      <div id="manual" hidden>
+        <div class="row2">
+          <div class="f"><label for="maxkw">Hoogste vermogen (kW)</label><input type="number" id="maxkw" value="25" min="3" max="80" step="0.1"></div>
+          <div class="f"><label for="minkw">Laagste vermogen (kW)</label><input type="number" id="minkw" value="5" min="1" max="30" step="0.1"></div>
+        </div>
+        <small style="color:var(--muted);display:block;margin:-6px 0 12px">Zoek in de handleiding naar "nominaal vermogen cv" bij 80/60 °C. Daar staan twee getallen.</small>
+      </div>
+    </div>
+
+    <div class="f"><label for="sys">Wat zit er aan de ketel?</label>
+      <select id="sys"><option value="vloer" selected>Alleen vloerverwarming</option><option value="beide">Vloerverwarming en radiatoren</option></select></div>
+    <div class="row2">
+      <div class="f"><label for="area">Vloerverwarming (m²)</label><input type="number" id="area" value="100" min="5" max="500" step="1"></div>
+      <div class="f"><label for="groups">Aantal groepen</label>
+        <select id="groups"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>10</option><option>12</option></select></div>
+    </div>
+    <small style="color:var(--muted);display:block;margin:-4px 0 4px">Een groep is één slangenkring op de verdeler. Meestal één per ruimte.</small>
+  </fieldset>
+
+  <details>
+    <summary>Meer opties (niet verplicht)</summary>
+    <div class="row2">
+      <div class="f"><label for="insul">Isolatie woning</label>
+        <select id="insul">
+          <option value="goed">Goed (nieuwbouw, label A/B)</option>
+          <option value="gemiddeld" selected>Gemiddeld / weet ik niet</option>
+          <option value="matig">Matig (oudbouw)</option>
+        </select></div>
+      <div class="f"><label for="floor">Vloerafwerking</label>
+        <select id="floor"><option value="tegel" selected>Tegels / beton</option><option value="pvc">PVC / vinyl</option><option value="hout">Laminaat / parket</option><option value="tapijt">Tapijt</option></select></div>
+    </div>
+    <div class="f"><label for="loss">Warmteverlies uit berekening (kW)</label>
+      <input type="number" id="loss" min="0" max="60" step="0.1" placeholder="Leeg laten voor een schatting">
+      <small>Heb je een warmteverliesberekening? Vul die in voor een nauwkeuriger resultaat.</small></div>
+    <div class="row2">
+      <div class="f"><label for="mix">Pomp en mengklep op verdeler?</label>
+        <select id="mix"><option value="direct" selected>Nee / weet ik niet</option><option value="gemengd">Ja, mengklep</option></select></div>
+      <div class="f"><label for="buffer">Buffervat</label>
+        <select id="buffer"><option value="nee" selected>Nee / weet ik niet</option><option value="ja">Ja</option></select></div>
+    </div>
+    <div class="row2">
+      <div class="f"><label for="outdoor">Buitenvoeler</label>
+        <select id="outdoor"><option value="nee" selected>Nee / weet ik niet</option><option value="ja">Ja</option></select></div>
+      <div class="f"><label for="thermo">Thermostaat</label>
+        <select id="thermo"><option value="aanuit" selected>Aan/uit of weet ik niet</option><option value="modulerend">Modulerend (OpenTherm)</option></select></div>
+    </div>
+  </details>
+</form>
+
+<div class="results">
+  <div class="card" id="out" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<noscript><p style="padding:16px">Deze calculator heeft JavaScript nodig.</p></noscript>
+<script type="module" src="dist/main.js"></script>
+</body>
+</html>
