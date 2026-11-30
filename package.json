@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Interactieve calculator voor de instellingen van cv-ketel of warmtepomp bij vloerverwarming.",
   "scripts": {
-    "build": "tsc",
+    "build": "tsc && cp index.html styles.css dist/",
     "watch": "tsc --watch",
     "test": "tsc && node --test test/*.test.mjs",
     "start": "npx --yes http-server . -p 8080 -c-1"
